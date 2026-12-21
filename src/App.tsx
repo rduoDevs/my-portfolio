@@ -1,13 +1,13 @@
 import { AsciiWindow } from './ascii/AsciiWindow'
+import { EmailLink } from './components/EmailLink'
 import { NextLink } from './components/NextLink'
 import { ProjectMedia } from './components/ProjectMedia'
 import { Title } from './components/Title'
 import { TypedName } from './components/TypedName'
-import { ACTIVITIES, HERO, LINKS, PROJECTS, TEACHING, WORK } from './content'
+import { ACTIVITIES, EMAIL, HERO, LINKS, PROJECTS, TEACHING, WORK } from './content'
 import { useGridSnap } from './layout/gridSnap'
 import { usePauseWhenAway } from './layout/usePauseWhenAway'
 
-const external = (href: string) => (href.startsWith('mailto:') ? undefined : '_blank')
 
 // Each section is a room with a round window onto its own scene: the text on
 // one side, the window on the other, alternating down the page. The window
@@ -42,9 +42,13 @@ export default function App() {
               <ul className="links">
                 {LINKS.map((l) => (
                   <li key={l.label}>
-                    <a href={l.href} target={external(l.href)} rel="noreferrer">
-                      {l.label}
-                    </a>
+                    {l.href.startsWith('mailto:') ? (
+                      <EmailLink email={EMAIL} label={l.label} />
+                    ) : (
+                      <a href={l.href} target="_blank" rel="noreferrer">
+                        {l.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>

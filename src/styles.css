@@ -367,6 +367,7 @@ main {
 }
 
 .links {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.9rem;
@@ -390,6 +391,37 @@ main {
 }
 
 .links a:hover {
+  color: var(--orange);
+}
+
+/* shown under the row of links if clicking email didn't open a mail app
+   (EmailLink.tsx); it floats, so nothing on the page moves */
+.email__offer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.links .email__offer a,
+.email__offer button {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  cursor: pointer;
+}
+
+.links .email__offer a:hover,
+.email__offer button:hover {
   color: var(--orange);
 }
 
