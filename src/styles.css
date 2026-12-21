@@ -632,6 +632,15 @@ main {
   grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
   gap: 0.45rem;
   margin: 0.75rem 0 0;
+  container-type: inline-size;
+}
+
+/* too narrow for three 7.5rem clips in a row (3 x 7.5 + 2 x 0.45 gaps):
+   drop the spare one, so the reel stays one row of two */
+@container (max-width: 23.39rem) {
+  .reel__tile--spare {
+    display: none;
+  }
 }
 
 /* each clip is simply the video with its corners rounded, no border */

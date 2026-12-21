@@ -96,6 +96,9 @@ export interface Clip {
   cutout?: boolean
   // how much larger to show a cutout than its slot (default 1.4)
   zoom?: number
+  // true to drop this clip when the row is too narrow to fit all of them on
+  // one line (phones), so the reel never wraps onto a second row
+  spare?: boolean
 }
 
 export interface Project {
@@ -119,7 +122,7 @@ export const PROJECTS: Project[] = [
       { label: 'code', href: 'https://github.com/Timothy2105/dexter/' },
     ],
     media: [
-      { src: dexter1, poster: dexter1Poster, cutout: true, zoom: 1.2, label: 'A point-cloud reconstruction of a juice box on a table' },
+      { src: dexter1, poster: dexter1Poster, cutout: true, zoom: 1.2, spare: true, label: 'A point-cloud reconstruction of a juice box on a table' },
       { src: dexter2, poster: dexter2Poster, cutout: true, label: 'A point-cloud reconstruction of a plate of food' },
       { src: dexter3, poster: dexter3Poster, cutout: true, label: 'A point-cloud reconstruction of a person in a room' },
     ],
@@ -127,8 +130,8 @@ export const PROJECTS: Project[] = [
   {
     title: 'The Hail Mary Protocol',
     blurb:
-      'A high-pressure social game for LLM agents to simulate misalignment in multi-agent systems, showing how human traits in AI, like deceit and fear, prevented optimal decision-making.',
-    stack: ['Node.js', 'React', 'Llama', 'Python', 'Matplotlib'],
+      'A high-pressure social game for Llama LLM agents to simulate misalignment in multi-agent systems, showing how human traits in AI, like deceit and fear, prevented optimal decision-making.',
+    stack: ['Node.js', 'Cerebras', 'Python', 'Matplotlib'],
     links: [
       { label: 'report', href: report },
       { label: 'code', href: 'https://github.com/rduoDevs/hail-mary-protocol' },
@@ -154,7 +157,7 @@ export const PROJECTS: Project[] = [
     media: [
       { src: camera1, poster: camera1Poster, label: 'CameraService switching between camera modes in a Roblox game' },
       { src: camera2, poster: camera2Poster, label: 'CameraService shake and cinematic camera modes' },
-      { src: camera3, poster: camera3Poster, label: 'CameraService following a character across a field' },
+      { src: camera3, poster: camera3Poster, spare: true, label: 'CameraService following a character across a field' },
     ],
   },
 ]
