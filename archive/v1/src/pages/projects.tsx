@@ -24,7 +24,7 @@ import hm1 from '../assets/hailmary1.jpg';
 import hm2 from '../assets/HailMary3.jpg';
 import hm3 from '../assets/reportpic1.png';
 import { Output } from '../components/Output';
-import report from '../assets/report.pdf'
+import report from '../../assets/report.pdf'
 function Projects() {
     return (
         <>
