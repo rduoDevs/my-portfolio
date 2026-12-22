@@ -6,6 +6,7 @@ import { Title } from './components/Title'
 import { TypedName } from './components/TypedName'
 import { ACTIVITIES, EMAIL, HERO, LINKS, PROJECTS, TEACHING, WORK } from './content'
 import { useGridSnap } from './layout/gridSnap'
+import { useSectionRoutes } from './layout/useSectionRoutes'
 import { usePauseWhenAway } from './layout/usePauseWhenAway'
 
 
@@ -15,20 +16,21 @@ import { usePauseWhenAway } from './layout/usePauseWhenAway'
 // from content.ts; see docs/architecture.md for how the page fits together.
 export default function App() {
   useGridSnap()
+  useSectionRoutes()
   const hintRef = usePauseWhenAway<HTMLAnchorElement>()
   return (
     <>
       <div className="wall" aria-hidden="true" />
 
       <header className="topbar">
-        <a className="mark" href="#home" aria-label="Ryan Duong, back to home">
+        <a className="mark" href="/" aria-label="Ryan Duong, back to home">
           RD
         </a>
         <nav className="nav">
-          <a href="#home">home</a>
-          <a href="#experience">experience</a>
-          <a href="#projects">projects</a>
-          <a href="#blogs">blogs</a>
+          <a href="/">home</a>
+          <a href="/experience">experience</a>
+          <a href="/projects">projects</a>
+          <a href="/blogs">blogs</a>
         </nav>
       </header>
 
@@ -53,7 +55,7 @@ export default function App() {
                 ))}
               </ul>
             </div>
-            <a className="hint" href="#experience" ref={hintRef}>
+            <a className="hint" href="/experience" ref={hintRef}>
               :&#41; shall we get started? <span className="hint__arrow">↓</span>
             </a>
           </div>
@@ -114,11 +116,11 @@ export default function App() {
                 </ul>
               </div>
             </div>
-            <NextLink place="text" href="#projects" label="next up: some of my projects ↓" />
+            <NextLink place="text" href="/projects" label="next up: some of my projects ↓" />
           </div>
           <div className="room__view">
             <AsciiWindow scene="pond" />
-            <NextLink place="view" href="#projects" label="next up: some of my projects ↓" />
+            <NextLink place="view" href="/projects" label="next up: some of my projects ↓" />
           </div>
         </section>
 
@@ -149,11 +151,11 @@ export default function App() {
                 </li>
               ))}
             </ol>
-            <NextLink place="text" href="#blogs" label="see my blogs ↓" />
+            <NextLink place="text" href="/blogs" label="see my blogs ↓" />
           </div>
           <div className="room__view">
             <AsciiWindow scene="gorge" />
-            <NextLink place="view" href="#blogs" label="see my blogs ↓" />
+            <NextLink place="view" href="/blogs" label="see my blogs ↓" />
           </div>
         </section>
 
@@ -161,11 +163,11 @@ export default function App() {
           <div className="room__text">
             <Title>blogs</Title>
             <p className="log__note">coming soon! i'll draft something soon...hopefully</p>
-            <NextLink place="text" href="#home" label="can we go back up pls ↑" />
+            <NextLink place="text" href="/" label="can we go back up pls ↑" />
           </div>
           <div className="room__view">
             <AsciiWindow scene="cafe" />
-            <NextLink place="view" href="#home" label="can we go back up pls ↑" />
+            <NextLink place="view" href="/" label="can we go back up pls ↑" />
           </div>
         </section>
 
