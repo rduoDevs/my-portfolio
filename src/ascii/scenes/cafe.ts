@@ -10,6 +10,7 @@
 // scrawled over in white chalk, and a string of little lights.
 
 export const CAFE = /* glsl */ `
+#define NO_GLINT    // no glint on the glass: it streaks across the dark blackboard
 const float SATURATION = 1.25;
 const vec3 FRAME_LIGHT = vec3(0.70, 0.52, 0.32);   // warm lamplight
 

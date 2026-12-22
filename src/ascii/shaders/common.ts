@@ -19,7 +19,8 @@
 //        // w: window units (glass spans y in [-1, 1]); sillTop likewise
 //
 // and may `#define SILL_FULL` for a full-width sill (for someone to sit on)
-// instead of the short ledge.
+// instead of the short ledge, or `#define NO_GLINT` to leave out the faint
+// diagonal glint on the glass (it shows as a streak over a dark view).
 //
 // and may read gCell, the integer index of the cell being drawn.
 //
@@ -120,8 +121,10 @@ void main() {
 
   if (d < 0.0) {
     col = scene(p / S, cellH / S, gm);
+#ifndef NO_GLINT
     // a faint diagonal glint on the glass
     col += vec3(0.05, 0.05, 0.06) * smoothstep(0.06, 0.0, abs(w.x * 0.8 + w.y - 0.55)) * smoothstep(0.0, -0.1, d);
+#endif
   } else if (d < FRAME) {
     // the frame: weathered wood, its grain running around the window, with
     // an inner bevel lit by the view

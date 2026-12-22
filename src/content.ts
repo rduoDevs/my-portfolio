@@ -58,7 +58,7 @@ export const WORK: Job[] = [
     role: 'Software Engineer Intern',
     when: 'Summer 2025',
     where: 'East Hartford, CT',
-    note: 'built their 1st mobile app',
+    note: 'shipped their 1st mobile app',
   },
   {
     org: 'Brown Visual Computing',
@@ -68,11 +68,11 @@ export const WORK: Job[] = [
     note: 'interactive 3d vision + learning lab',
   },
   {
-    org: 'Longtime Hobbyist',
+    org: 'Hobbyist',
     role: 'Indie Game Developer',
     lead: 'role',
     when: '2017 – now',
-    note: '60 000 000 plays and counting',
+    note: '60 million plays & counting!',
   },
 ]
 
@@ -114,7 +114,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'DEXTER',
     blurb:
-      '3D scene reconstruction from smart glasses using voice-activated camera capture. Fed through fine-tuned VGGT & SAM transformers to generate point-cloud scenes for use in gaming & forensics.',
+      '3D scene reconstruction using voice-activated camera capture on some fancy smart glasses! fine-tuned VGGT & SAM transformers to create scenes for potential use in gaming & forensics. lovingly named after the TV show Dexter.',
     award: '2nd @ HackMIT 2025 (Mentra Challenge)',
     stack: ['PyTorch', 'VGGT', 'SAM', 'MentraOS', 'Supabase'],
     links: [
@@ -130,8 +130,8 @@ export const PROJECTS: Project[] = [
   {
     title: 'The Hail Mary Protocol',
     blurb:
-      'A high-pressure social game for Llama LLM agents to simulate misalignment in multi-agent systems, showing how human traits in AI, like deceit and fear, prevented optimal decision-making.',
-    stack: ['Node.js', 'Cerebras', 'Python', 'Matplotlib'],
+      'high-pressure social game to simulate multi-agent misalignment in LLMs. wrote up a report analyzing how its human-like traits (deceit, fear, etc.) prevented optimal decision-making. yes, i did watch Project Hail Mary before doing this.',
+    stack: ['Node.js', 'Cerebras', 'Python', 'Matplotlib', 'Llama 3.1'],
     links: [
       { label: 'report', href: report },
       { label: 'code', href: 'https://github.com/rduoDevs/hail-mary-protocol' },
@@ -141,14 +141,14 @@ export const PROJECTS: Project[] = [
   {
     title: 'oreOS',
     blurb:
-      'Baremetal kernel from scratch w/GPU-accelerated compositing (1.3x speedup), framebuffer optimizations, SMP multicore (3.7x throughput), virtual memory, syscalls, priority scheduling, & bootup assembly.',
-    stack: ['C', 'ARM64', 'GDB', 'Raspberry Pi 3B'],
+      'baremetal kernel from scratch (bootup assembly, scheduling, framebuffers, syscalls, virtual memory, you name it). recently added SMP multicore support & GPU-accelerated graphics.',
+    stack: ['C', 'ARM64', 'GDB', 'Raspberry Pi 3B (it runs!)'],
     links: [],
   },
   {
     title: 'CameraService',
     blurb:
-      'An open-source video game camera library built on raycasting, with customizable 3D / 2D / 2.5D views not natively supported on Roblox. 1,000+ downloads across GitHub and Roblox Marketplace.',
+      'open-source library based on raycasting to make customizable camera effects not natively supported on Roblox. works for both 2D, 2.5D, & 3D games! 1,000+ downloads :D',
     stack: ['Lua', 'Rojo'],
     links: [
       { label: 'demo', href: 'https://devforum.roblox.com/t/cameraservice-a-new-camera-for-a-new-roblox/1988655' },

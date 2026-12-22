@@ -54,7 +54,7 @@ export default function App() {
               </ul>
             </div>
             <a className="hint" href="#experience" ref={hintRef}>
-              scroll to explore <span className="hint__arrow">↓</span>
+              :&#41; shall we get started? <span className="hint__arrow">↓</span>
             </a>
           </div>
           <div className="room__view">
@@ -83,9 +83,9 @@ export default function App() {
             <div className="notes">
               <div>
                 <h3 className="label">
-                  teaching
+                  i've been
                   <br />
-                  assistant
+                  a TA for:
                 </h3>
                 <ul className="list">
                   {TEACHING.map((t) => (
@@ -100,9 +100,9 @@ export default function App() {
               </div>
               <div>
                 <h3 className="label">
-                  activities
+                  other things
                   <br />
-                  @ brown
+                  i do @ brown:
                 </h3>
                 <ul className="list">
                   {ACTIVITIES.map((a) => (
@@ -114,11 +114,11 @@ export default function App() {
                 </ul>
               </div>
             </div>
-            <NextLink place="text" href="#projects" label="see projects ↓" />
+            <NextLink place="text" href="#projects" label="next up: some of my projects ↓" />
           </div>
           <div className="room__view">
             <AsciiWindow scene="pond" />
-            <NextLink place="view" href="#projects" label="see projects ↓" />
+            <NextLink place="view" href="#projects" label="next up: some of my projects ↓" />
           </div>
         </section>
 
@@ -149,23 +149,23 @@ export default function App() {
                 </li>
               ))}
             </ol>
-            <NextLink place="text" href="#blogs" label="see blogs ↓" />
+            <NextLink place="text" href="#blogs" label="see my blogs ↓" />
           </div>
           <div className="room__view">
             <AsciiWindow scene="gorge" />
-            <NextLink place="view" href="#blogs" label="see blogs ↓" />
+            <NextLink place="view" href="#blogs" label="see my blogs ↓" />
           </div>
         </section>
 
         <section id="blogs" className="room room--flip">
           <div className="room__text">
             <Title>blogs</Title>
-            <p className="log__note">posts coming soon.</p>
-            <NextLink place="text" href="#home" label="back to home ↑" />
+            <p className="log__note">coming soon! i'll draft something soon...hopefully</p>
+            <NextLink place="text" href="#home" label="can we go back up pls ↑" />
           </div>
           <div className="room__view">
             <AsciiWindow scene="cafe" />
-            <NextLink place="view" href="#home" label="back to home ↑" />
+            <NextLink place="view" href="#home" label="can we go back up pls ↑" />
           </div>
         </section>
 
