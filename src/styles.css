@@ -785,7 +785,7 @@ main {
 /* ------------------------------------------------------------ small screens */
 
 /* stacked: each window on top, its text below */
-@media (max-width: 960px) and (min-height: 501px), (max-aspect-ratio: 1/1) {
+@media (max-width: 960px), (max-aspect-ratio: 1/1), (max-height: 500px) {
   :root {
     --top: 5rem;
     --name-size: min(5.5rem, calc((100vw - 4.5rem) / 5));
@@ -859,7 +859,8 @@ main {
   }
 }
 
-@media (max-width: 700px) and (min-height: 501px) {
+/* phones, either way up: a phone held sideways is under 500px tall */
+@media (max-width: 700px), (max-height: 500px) {
   body { font-size: 14px; }
   /* the nav fits beside the RD mark with a clear cell between them: about
      22.5em of monospace in all, set in what's left after two cells */

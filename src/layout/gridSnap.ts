@@ -15,10 +15,10 @@ import { useLayoutEffect } from 'react'
 // with its right edge on the right margin.
 //
 // Keep STACKED in step with the stacked block in styles.css. A phone held
-// sideways (short and wide) gets the desktop layout, not the stacked one.
+// sideways (short and wide) gets the same stacked layout as upright.
 const HERO_ROWS = 6
 const TARGET = 33
-const STACKED = '(max-width: 960px) and (min-height: 501px), (max-aspect-ratio: 1/1)'
+const STACKED = '(max-width: 960px), (max-aspect-ratio: 1/1), (max-height: 500px)'
 
 function snap() {
   const room = document.querySelector<HTMLElement>('.room')
