@@ -156,7 +156,7 @@ void main() {
   // soft shoulder so bright sky and lights roll off instead of clipping,
   // then a saturation lift
   if (gm != G_LEAF && gm != G_OUT) {
-    col = 1.0 - exp(-col * 2.2);
+    col = 1.0 - exp(-col * 2.6);
     float l = dot(col, vec3(0.299, 0.587, 0.114));
     col = clamp(mix(vec3(l), col, SATURATION), 0.0, 1.0);
   }
@@ -263,7 +263,7 @@ void main() {
 
   // brighten the ink without clipping, so hues survive on small glyphs
   float cmax = max(max(c.r, c.g), max(c.b, 1e-3));
-  vec3 fg = c * min(1.9, 1.0 / cmax);
+  vec3 fg = c * min(2.1, 1.0 / cmax);
 
   // bloom from the linear-filtered scene texture, around the cell centre;
   // the glyph pass interpolates it between cells
@@ -323,7 +323,7 @@ void main() {
   vec2 suv = cf / uGrid;
   vec3 wash = textureLod(uScene, suv, 0.0).rgb;
   float wl = dot(wash, vec3(0.299, 0.587, 0.114));
-  vec3 bg = wash * (0.02 + 0.07 * wl);
+  vec3 bg = wash * (0.03 + 0.09 * wl);
   vec3 col = mix(bg, fg, g);
 
   if ((code & 512u) == 0u) col += textureLod(uBloom, suv, 0.0).rgb * 0.12;

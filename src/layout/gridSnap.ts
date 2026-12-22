@@ -10,13 +10,17 @@ import { useLayoutEffect } from 'react'
 // the window and the hero text are both placed on grid lines, the text
 // (exactly HERO_ROWS cells tall, see .hero in styles.css) centred against the
 // window. When stacked (one column), windows only snap side to side: they
-// scroll, and the grid doesn't.
+// scroll, and the grid doesn't. The top bar sits on the grid too, two cells
+// above the top line: the RD mark one cell square, the nav one cell tall
+// with its right edge on the right margin.
+//
+// Keep STACKED in step with the stacked block in styles.css. A phone held
+// sideways (short and wide) gets the desktop layout, not the stacked one.
 const HERO_ROWS = 6
 const TARGET = 33
-const STACKED = '(max-width: 960px), (max-aspect-ratio: 1/1)'
+const STACKED = '(max-width: 960px) and (min-height: 501px), (max-aspect-ratio: 1/1)'
 
 function snap() {
-  const root = document.documentElement
   const room = document.querySelector<HTMLElement>('.room')
   const view = document.querySelector<HTMLElement>('.room__view')
   if (!room || !view) return
@@ -44,24 +48,33 @@ function snap() {
   const k = Math.max(0, Math.round(((window.innerHeight - H) / 2 - top) / g))
   const textTop = k + Math.max(0, Math.floor((rows - HERO_ROWS) / 2))
 
-  const vars: Record<string, number> = {
-    '--hero-top': k * g,
-    '--hero-text-top': textTop * g,
-    '--cell': g,
-    '--grid-x': x0 % g,
-    '--grid-y': top % g,
-    '--win-w': W,
-    '--win-h': H,
-  }
-  // These live on the root, so any change restyles the whole page. The
-  // observer below also fires for size changes that leave the grid where it
-  // is (the page growing as fonts load, say), so only write what changed.
-  for (const name in vars) {
-    const value = `${vars[name]}px`
-    if (written.get(name) !== value) {
-      root.style.setProperty(name, value)
-      written.set(name, value)
-    }
+  // the top bar: two cells above the top line, or as near as fits
+  let barTop = top - 2 * g
+  while (barTop < 6) barTop += g
+
+  set('--hero-top', k * g)
+  set('--hero-text-top', textTop * g)
+  set('--cell', g)
+  set('--grid-x', x0 % g)
+  set('--grid-y', top % g)
+  set('--win-w', W)
+  set('--win-h', H)
+  set('--bar-top', barTop)
+
+  // the hero text column, which the name and subtitles shrink to fit on a
+  // narrow screen
+  const text = document.querySelector<HTMLElement>('.room--hero .room__text')
+  if (text) set('--hero-col', text.clientWidth)
+}
+
+// These live on the root, so any change restyles the whole page. The
+// observer below also fires for size changes that leave the grid where it
+// is (the page growing as fonts load, say), so only write what changed.
+function set(name: string, px: number) {
+  const value = `${px}px`
+  if (written.get(name) !== value) {
+    document.documentElement.style.setProperty(name, value)
+    written.set(name, value)
   }
 }
 

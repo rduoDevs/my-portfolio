@@ -57,6 +57,11 @@
   --side: max(clamp(1rem, 4vw, 3rem), calc((100% - 104rem) / 2));
   --top: 6.5rem;
   --name-size: calc(var(--cell, 33px) * 2.6);   /* the hero name; section titles are 3/4 of it */
+  /* the hero name and subtitles as set: shrunk to fit a narrow text column
+     (--hero-col from gridSnap.ts). The name is ~4.7em wide once widened;
+     the longer subtitle is 41 monospace characters (24.6em). */
+  --hero-name: min(var(--name-size), calc(var(--hero-col, 100vw) / 4.75));
+  --hero-sub: min(1rem, calc(var(--hero-col, 100vw) / 24.6));
 
   color-scheme: dark;
 }
@@ -233,8 +238,18 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.1rem var(--side);
+  padding: 0 var(--side);
   pointer-events: none;
+}
+
+/* the top bar on the grid (sizes from gridSnap.ts): it sits on a grid line,
+   the RD mark one cell square and the nav one cell tall, its right edge on
+   the right margin's line. Each box is a pixel over, so its far border lands
+   on the line too; the nav pulls a pixel right for the same reason. The
+   mark's letters match the nav's. */
+.topbar {
+  top: var(--bar-top, 1.1rem);
+  --nav-font: 0.85rem;
 }
 
 .topbar > * {
@@ -242,11 +257,17 @@ main {
 }
 
 .mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--cell, 33px) + 1px);
+  height: calc(var(--cell, 33px) + 1px);
+  font-size: var(--nav-font);
   font-weight: 600;
   letter-spacing: 0.08em;
+  text-indent: 0.08em;   /* balance the trailing letter-spacing */
   text-decoration: none;
   color: var(--ink);
-  padding: 0.3rem 0.5rem;
   background: var(--panel);
   border: 1px solid rgba(232, 223, 207, 0.26);
   backdrop-filter: blur(6px);
@@ -255,7 +276,10 @@ main {
 .nav {
   display: flex;
   align-items: center;
-  padding: 0.35rem 0.8rem;
+  height: calc(var(--cell, 33px) + 1px);
+  margin-right: -1px;
+  padding: 0 0.8rem;
+  font-size: var(--nav-font);
   background: var(--panel);
   border: 1px solid rgba(232, 223, 207, 0.26);
   backdrop-filter: blur(6px);
@@ -264,7 +288,6 @@ main {
 /* home / experience / projects / blogs */
 .nav a {
   padding: 0.1rem 0.15rem;
-  font-size: 0.85rem;
   text-decoration: none;
   color: var(--ink);
   transition: color 0.2s;
@@ -302,13 +325,19 @@ main {
   margin: 0;
   font-family: var(--name);
   font-weight: 400;
-  font-size: var(--name-size);
+  font-size: var(--hero-name);
   line-height: calc(var(--cell, 33px) * 3);
   white-space: nowrap;
   color: var(--ink);
   /* Instrument Serif only ships condensed; widen it a touch to a
      semi-condensed feel, plus a faux-bold stroke for weight */
-  transform: translateY(calc(var(--cell, 33px) * -0.36)) scaleX(1.12);
+  /* Lifted so its baseline sits 0.44em above the subtitles' capitals, the
+     same gap whatever size the name is set at (and so on any screen). The
+     name's glyphs fill 1.3em, centred in its 3-cell line, with the baseline
+     0.34em below centre; the subtitle's capitals start 0.33 cell less 0.323
+     of its size below its line top. At full size this lands the baseline on
+     a grid line. */
+  transform: translateY(calc(var(--cell, 33px) * 1.83 - 0.78em - var(--hero-sub) * 0.323)) scaleX(1.12);
   transform-origin: left center;
   -webkit-text-stroke: 0.012em currentColor;
 }
@@ -356,8 +385,9 @@ main {
 .hero__studies,
 .hero__lede {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--hero-sub);   /* one line each, never wrapping */
   line-height: calc(var(--cell, 33px) * 0.66);   /* two lines in 1.32 cells */
+  white-space: nowrap;
   color: var(--orange);
   opacity: 0.9;
 }
@@ -369,7 +399,7 @@ main {
 .links {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0 0.9rem;
   margin: calc(var(--cell, 33px) * 0.68) 0 0;   /* back onto a grid line */
   line-height: var(--cell, 33px);
@@ -384,7 +414,10 @@ main {
 }
 
 .links a {
-  font-size: 0.88rem;
+  /* one line, shrinking to fit a narrow text column: 20 letters (12em)
+     plus the slashes and gaps (~7.5rem) */
+  font-size: min(0.88rem, calc((var(--hero-col, 100vw) - 7.5rem) / 12.2));
+  white-space: nowrap;
   text-decoration: none;
   color: var(--ink);
   transition: color 0.2s;
@@ -752,10 +785,11 @@ main {
 /* ------------------------------------------------------------ small screens */
 
 /* stacked: each window on top, its text below */
-@media (max-width: 960px), (max-aspect-ratio: 1/1) {
+@media (max-width: 960px) and (min-height: 501px), (max-aspect-ratio: 1/1) {
   :root {
     --top: 5rem;
     --name-size: min(5.5rem, calc((100vw - 4.5rem) / 5));
+    --hero-sub: min(1rem, calc((100vw - 4.5rem) / 24.6));
   }
   .room,
   .room--flip {
@@ -798,11 +832,13 @@ main {
     margin: 0 auto;   /* a block, so centre it explicitly */
     transform: scaleX(1.12);
     transform-origin: center;
-    font-size: var(--name-size);
     line-height: 0.95;
   }
+  /* the same gap as side by side: the name's baseline 0.44em of it above
+     the subtitles' capitals. Its baseline sits 0.135em above the bottom of
+     its 0.95em line; their capitals 0.352 of their size below its top. */
   .hero__studies {
-    margin-top: 0.7rem;
+    margin-top: calc(var(--hero-name) * 0.305 - var(--hero-sub) * 0.352);
   }
   .links {
     margin-top: 1.3rem;
@@ -815,22 +851,22 @@ main {
     position: static;
     margin-top: 2.5rem;
   }
-  /* keep the two subtitle lines to exactly two lines on any phone: the
-     longer one is 41 monospace characters (~24.6em) */
+  /* the subtitles' size here is --hero-sub, set above */
   .hero__studies,
   .hero__lede {
-    font-size: min(1rem, calc((100vw - 4.5rem) / 24.6));
     line-height: 1.35;
     white-space: nowrap;
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px) and (min-height: 501px) {
   body { font-size: 14px; }
-  .topbar { padding: 0.8rem var(--side); }
-  .nav { padding: 0.3rem 0.55rem; }
-  .nav a { font-size: 0.72rem; }
-  .nav a + a::before { margin: 0 0.3rem 0 0.2rem; }
+  /* the nav fits beside the RD mark with a clear cell between them: about
+     22.5em of monospace in all, set in what's left after two cells */
+  .topbar { --nav-font: min(0.72rem, calc((100vw - 2 * var(--side) - 2 * var(--cell, 33px)) / 22.5)); }
+  .nav { padding: 0 0.5em; }
+  .nav a { padding: 0 0.15em; }
+  .nav a + a::before { margin: 0 0.35em 0 0.25em; }
   .links { gap: 0.4rem 0.5rem; flex-wrap: nowrap; }
   .links li + li::before { margin-right: 0.5rem; }
   .links a { font-size: min(0.8rem, calc((100vw - 6rem) / 22)); white-space: nowrap; }  /* one line on any phone */

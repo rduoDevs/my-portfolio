@@ -312,8 +312,8 @@ export class AsciiWindowRenderer {
     if (this.canvas.width !== w) this.canvas.width = w
     if (this.canvas.height !== h) this.canvas.height = h
 
-    // character cell: ~10 css px tall on desktop, ~7 on phones
-    const cellCss = (window.innerWidth < 700 ? 7 : 10) * this.cellScale
+    // character cell: ~11 css px tall on desktop, ~7 on phones (either way up)
+    const cellCss = (Math.min(window.innerWidth, window.innerHeight) < 700 ? 7 : 11) * this.cellScale
     this.cellH = Math.max(6, Math.round(cellCss * this.dpr))
     this.cellW = Math.max(4, Math.round(this.cellH * 0.6))
     const cols = Math.ceil(w / this.cellW)
