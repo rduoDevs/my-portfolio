@@ -58,7 +58,7 @@ export const WORK: Job[] = [
     role: 'Software Engineer Intern',
     when: 'Summer 2025',
     where: 'East Hartford, CT',
-    note: 'shipped their 1st-ever mobile app',
+    note: 'built their 1st mobile app',
   },
   {
     org: 'Brown Visual Computing',
