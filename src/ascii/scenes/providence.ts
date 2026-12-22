@@ -276,12 +276,13 @@ vec3 scene(vec2 u0, float cellU0, out int gm) {
 
 // ---------------------------------------------------------------- the viewer
 // A young man sitting at the bottom right of the window, seen from behind
-// and a little to the side: broad shoulders, short hair, his head turned
-// slightly to the left as he looks out. Stylised and soft: a rounded body
-// and a simple round head, a little large. A mug sits on the sill beside him.
+// and a little to the side: broad shoulders, hardly any neck, short hair, his
+// head turned slightly to the left as he looks out across the city.
+// Stylised and soft: a rounded body and a simple oval head, a little large,
+// resting right on his shoulders. A mug sits on the sill beside him.
 // All in window units.
 
-const vec2 HEAD = vec2(0.70, -0.16);
+const vec2 HEAD = vec2(0.715, -0.20);
 const vec2 MUGP = vec2(0.24, -1.0);
 
 mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
@@ -293,14 +294,20 @@ float viewer(vec2 u, out float part) {
   vec2 sq = rot(0.10) * (u - vec2(0.75, -0.66));              // the shoulder nearer the window sits a touch lower
   float shoulders = (length(sq / vec2(0.42, 0.22)) - 1.0) * 0.22;
   float jacket = smin(torso, shoulders, 0.16);
-  float collar = (length((u - vec2(0.74, -0.52)) / vec2(0.15, 0.06)) - 1.0) * 0.06;
-  float neck = limb(u, vec2(0.74, -0.56), vec2(0.71, -0.34), 0.105, 0.095);
-  // the head: a simple circle, a little large (a figure, not a portrait),
-  // with short hair over its back and top
-  float head = length(u - HEAD) - 0.25;
+  float collar = (length((u - vec2(0.74, -0.52)) / vec2(0.17, 0.065)) - 1.0) * 0.065;
+  // hardly any neck: his head rests right on his shoulders, a thick stub
+  // flaring into them just filling the join
+  float neck = limb(u, vec2(0.76, -0.62), vec2(0.73, -0.42), 0.165, 0.145);
+  jacket = smin(jacket, neck + 0.02, 0.12);
+  // the head: a simple, slightly tall oval, a little large (a figure, not a
+  // portrait), with short hair over its back and top. It leans ever so
+  // slightly to the right, the easy tilt of someone settled in, gazing.
+  vec2 hq = rot(0.1) * (u - HEAD);
+  float head = (length(hq / vec2(1.0, 1.1)) - 0.27) * 1.05;
   float hair = head + 0.03 + 0.012 * noise2(u * 50.0);
-  bool hairZone = dot(normalize(u - HEAD + 1e-4), normalize(vec2(0.45, 0.7))) > -0.2;
-  float ear = length((u - HEAD - vec2(0.24, -0.04)) * vec2(1.8, 1.0)) - 0.045;
+  head = smin(head, neck, 0.08);   // a soft curve where it meets the neck
+  bool hairZone = dot(normalize(hq + 1e-4), normalize(vec2(0.45, 0.7))) > -0.2;
+  float ear = length((hq - vec2(0.26, -0.05)) * vec2(1.8, 1.0)) - 0.05;
   float d = jacket; part = 0.0;
   if (collar < d) { d = collar; part = 1.0; }
   if (neck < d)   { d = neck;   part = 3.0; }
@@ -327,7 +334,7 @@ void foreground(vec2 u, float sillTop, inout vec3 col, inout int gm) {
   }
 
   // ---- the viewer
-  if (u.x < 0.2 || u.y > 0.12) return;
+  if (u.x < 0.2 || u.y > 0.2) return;
   // rim light from the window: the silhouette's edge, lit on the side that
   // faces the afternoon sun (upper left), a faint cool bounce on the other.
   // One loop takes the point itself, then (only inside him) four taps for
@@ -350,7 +357,19 @@ void foreground(vec2 u, float sillTop, inout vec3 col, inout int gm) {
   float edge = 1.0 - smoothstep(0.0, 0.07, -d);
   float warm = clamp(dot(n, normalize(vec2(-0.75, 0.6))) * 0.8 + 0.25, 0.0, 1.0);
   float cool = clamp(dot(n, vec2(0.9, -0.2)), 0.0, 1.0);
-  vec3 base = vec3(0.008, 0.007, 0.008);   // a solid silhouette: no characters inside, only the rim light at its edges
+  // the low sun beyond the window catching him: sparse warm stipple where
+  // its light wraps round his form. His surface is treated as rounded, facing
+  // us in the middle and turning away toward his outline (from the distance
+  // to it), lit from up and to the left, in the view. So the light gathers on
+  // the top and window side of his head, his cheek and the near shoulder,
+  // thinning across his back, and his middle and far side stay dark. The
+  // light sets how many cells carry a dot, not just how bright they are.
+  float depth = clamp(-d / 0.45, 0.0, 1.0);
+  vec3 N = normalize(vec3(n * (1.0 - depth), 0.35 + depth));
+  float sun = clamp((dot(N, normalize(vec3(-0.62, 0.5, -0.6))) + 0.75) / 1.75, 0.0, 1.0);
+  float speck = noise2(u * vec2(52.0, 36.0));
+  float dots = smoothstep(0.95 - sun * 0.55, 1.0 - sun * 0.55, speck) * smoothstep(0.03, 0.06, -d);   // a dark band inside the rim keeps his outline crisp
+  vec3 base = vec3(0.008, 0.007, 0.008) + vec3(1.0, 0.68, 0.42) * dots * (0.056 + 0.154 * sun);
   col = base
       + vec3(1.0, 0.70, 0.42) * edge * warm * 1.4
       + vec3(0.32, 0.36, 0.48) * edge * cool * 0.5;

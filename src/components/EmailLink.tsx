@@ -43,7 +43,7 @@ export function EmailLink({ email, label }: { email: string; label: string }) {
           <a href={gmail} target="_blank" rel="noreferrer">
             open in gmail
           </a>{' '}
-          ·{' '}
+          or{' '}
           <button type="button" onClick={copy}>
             {copied ? 'copied' : 'copy address'}
           </button>
