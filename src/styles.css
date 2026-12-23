@@ -494,18 +494,6 @@ main {
   display: none;
 }
 
-.hint__arrow {
-  display: inline-block;
-  animation: bob 1.8s ease-in-out infinite;
-}
-
-/* A running CSS animation makes the browser restyle the page every frame,
-   even off-screen, so the arrow only bobs while the hint is in view (App.tsx
-   toggles this). Paused, not removed, so it picks up where it left off. */
-.hint--away .hint__arrow {
-  animation-play-state: paused;
-}
-
 /* ------------------------------------------------------------ section text */
 
 /* a divider: a fine, solid line across the column */
@@ -770,11 +758,6 @@ main {
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: none; }
-}
-
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(3px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

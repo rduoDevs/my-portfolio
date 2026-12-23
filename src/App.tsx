@@ -7,7 +7,6 @@ import { TypedName } from './components/TypedName'
 import { ACTIVITIES, EMAIL, HERO, LINKS, PROJECTS, TEACHING, WORK } from './content'
 import { useGridSnap } from './layout/gridSnap'
 import { useSectionRoutes } from './layout/useSectionRoutes'
-import { usePauseWhenAway } from './layout/usePauseWhenAway'
 
 
 // Each section is a room with a round window onto its own scene: the text on
@@ -17,7 +16,6 @@ import { usePauseWhenAway } from './layout/usePauseWhenAway'
 export default function App() {
   useGridSnap()
   useSectionRoutes()
-  const hintRef = usePauseWhenAway<HTMLAnchorElement>()
   return (
     <>
       <div className="wall" aria-hidden="true" />
@@ -55,8 +53,8 @@ export default function App() {
                 ))}
               </ul>
             </div>
-            <a className="hint" href="/experience" ref={hintRef}>
-              :&#41; shall we get started? <span className="hint__arrow">↓</span>
+            <a className="hint" href="/experience">
+              get right into it ↓
             </a>
           </div>
           <div className="room__view">
