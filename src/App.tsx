@@ -2,7 +2,6 @@ import { AsciiWindow } from './ascii/AsciiWindow'
 import { EmailLink } from './components/EmailLink'
 import { ProjectMedia } from './components/ProjectMedia'
 import { Title } from './components/Title'
-import { TypedName } from './components/TypedName'
 import { ACTIVITIES, EMAIL, HERO, LINKS, PROJECTS, TEACHING, WORK } from './content'
 import { useGridSnap } from './layout/gridSnap'
 import { useSectionRoutes } from './layout/useSectionRoutes'
@@ -35,7 +34,7 @@ export default function App() {
         <section id="home" className="room room--hero">
           <div className="room__text hero">
             <div className="hero__card">
-              <TypedName className="hero__name" text={HERO.name} />
+              <h1 className="hero__name">{HERO.name}</h1>
               <p className="hero__studies">{HERO.studies}</p>
               <p className="hero__lede">{HERO.lede}</p>
               <ul className="links">
