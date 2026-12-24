@@ -458,42 +458,6 @@ main {
   color: var(--orange);
 }
 
-.hint {
-  position: absolute;
-  bottom: 2.5rem;
-  left: var(--side);
-  margin: 0;
-  font-size: 0.78rem;
-  text-decoration: none;
-  color: rgba(232, 223, 207, 0.55);   /* a translucent off-white, like the name */
-  transition: color 0.2s;
-  animation: rise 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.8s;
-}
-
-.hint:hover {
-  color: var(--orange);
-}
-
-/* "next" links to the following section, styled like the scroll hint: under
-   the window on wide screens, at the end of the text when stacked */
-.next {
-  display: block;
-  margin-top: 1.1rem;
-  font-size: 0.78rem;
-  text-align: center;
-  text-decoration: none;
-  color: rgba(232, 223, 207, 0.55);
-  transition: color 0.2s;
-}
-
-.next:hover {
-  color: var(--orange);
-}
-
-.next--text {
-  display: none;
-}
-
 /* ------------------------------------------------------------ section text */
 
 /* a divider: a fine, solid line across the column */
@@ -787,13 +751,6 @@ main {
     order: -1;
     align-items: center;
   }
-  .next--view {
-    display: none;
-  }
-  .next--text {
-    display: block;
-    margin-top: 2.2rem;
-  }
   .window {
     width: var(--win-w, min(100%, 44rem));
   }
@@ -829,10 +786,6 @@ main {
   }
   .links {
     justify-content: center;
-  }
-  .hint {
-    position: static;
-    margin-top: 2.5rem;
   }
   /* the subtitles' size here is --hero-sub, set above */
   .hero__studies,
